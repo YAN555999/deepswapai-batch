@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a swapped face drifts between video frames — DeepSwapAI</title>
+<meta name="description" content="Face drift in video face swap comes from sparse tracking, resolution mismatch and light direction. What to check before you run a batch.">
+<link rel="canonical" href="https://yan555999.github.io/deepswapai-batch/video-face-drift.html">
+</head>
+<body>
+<h1>Why a swapped face drifts between frames</h1>
+<p>A video face swap can look perfect for two seconds and then fall apart. The jaw slides, the eyes stop matching the head turn, and the result reads as a mask taped onto a moving face. That is a tracking problem, not a rendering problem.</p>
+<h2>1. Sparse tracking</h2>
+<p>Cheap tools follow a handful of landmarks per frame. Past roughly 30 degrees of head turn the landmarks slip off the face and the swap lags a frame behind. Dense per-frame re-tracking fixes it; interpolation between keyframes does not.</p>
+<h2>2. Resolution mismatch</h2>
+<p>A 512px source photo upscaled into a 1080p clip loses grain, and grain is what makes skin read as skin. Match source resolution to output and keep the film grain.</p>
+<h2>3. Light direction</h2>
+<p>A face lit from the left pasted into a clip lit from the right looks wrong no matter how clean the blend. Compare the shadow side of the nose in both images first.</p>
+<h2>Batch runs</h2>
+<p>With 20 clips the small errors multiply. Ask whether the tool keeps one identity across the whole batch, exports HD without a watermark, and fails loudly when no face is found. Silent failure costs more than a slow render.</p>
+<p><a href="https://deepswapai.com/?utm_source=githubpages2&amp;utm_medium=backlink&amp;utm_campaign=video_drift&amp;utm_content=deepswapai">DeepSwapAI</a> tracks per frame for photos, videos and GIFs, including multi-face and batch runs, HD with no watermark.</p>
+</body>
+</html>
