@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch face swap: light direction, grain, face size</title>
+<meta name="description" content="What actually breaks when one face-swap template is run over 50 photos: light direction, grain, and face size.">
+</head>
+<body>
+<h1>Batch face swap: what actually breaks</h1>
+<p>Running one template over 50 photos looks solved until you try it. Three things break, in this order.</p>
+<h2>1. Light direction</h2>
+<p>A template shot in soft window light pastes a hard noon shadow onto a face. Match the template to the source, not the other way round.</p>
+<h2>2. Grain</h2>
+<p>A 1998 family photo has grain; a clean paste has none, and the eye finds that immediately. Keep some grain, or the swap reads as a cutout.</p>
+<h2>3. Face size</h2>
+<p>Under about 120 px the model has too little to work with; above that it is fine. Cropping tighter before upload does more than any setting.</p>
+<p><a href="https://deepswapai.com/?utm_source=github2&utm_medium=link&utm_campaign=batch&utm_content=deepswapai">DeepSwapAI</a> runs in the browser and handles photos, video, GIF and multi-face swaps, with HD output and no watermark.</p>
+</body>
+</html>
